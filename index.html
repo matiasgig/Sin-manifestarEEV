@@ -1,0 +1,377 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piezas sin HU por hora</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#17212f;padding:16px}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}h1{font-size:22px;margin:0}small,.m{color:#5b6777}
+.btn{background:#14365c;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;font:inherit}.btn.g{background:#fff;color:#14365c;border:1px solid #b9c4d2}
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;align-items:center}input[type=search],select{padding:7px;border:1px solid #b9c4d2;border-radius:6px;font:inherit}
+.k{display:flex;gap:10px;flex-wrap:wrap}.c{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:10px 16px;min-width:150px}.c b{display:block;font-size:26px}
+.box{background:#fff;border:1px solid #dde3ea;border-radius:8px;overflow:auto;max-height:70vh}table{border-collapse:collapse;width:100%}
+th,td{padding:5px 10px;border-bottom:1px solid #e8ecf1;text-align:right;white-space:nowrap}th{background:#14365c;color:#fff;position:sticky;top:0;z-index:1}
+th:first-child,td:first-child{text-align:left}td.n{cursor:pointer}td.n:hover{outline:2px solid #14365c;outline-offset:-2px}
+tfoot{position:sticky;bottom:0}tfoot td{background:#e6ebf2;font-weight:700}h2{font-size:16px;margin:18px 0 8px}
+.tabs{display:flex;gap:6px;margin:12px 0 0;border-bottom:2px solid #14365c}.tabs button{border:0;background:#dde3ea;padding:9px 18px;border-radius:8px 8px 0 0;font:inherit;cursor:pointer}.tabs button.on{background:#14365c;color:#fff}
+#rep{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:20px;max-width:1100px}#rep h3{margin:0;font-size:20px}#rep table{margin-top:8px}#rep th{position:static}
+.ot{margin-top:16px;padding:6px 10px;color:#fff;font-weight:700;border-radius:4px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.hb{border:1px solid #14365c;background:#fff;border-radius:16px;padding:6px 14px;cursor:pointer;font:inherit}.hb.on{background:#14365c;color:#fff}
+@media print{body{background:#fff;padding:0}header,.tabs,#v1,.noprint{display:none!important}#rep{border:0;padding:0;max-width:none}th{background:#ddd;color:#000}tr{break-inside:avoid}}
+.blk{padding:16px;max-width:1000px;margin-bottom:16px;max-height:none}.blk h2{margin:0 0 10px}
+#tx{width:100%;max-width:900px;font:13px ui-monospace,Consolas,monospace;border:1px solid #b9c4d2;border-radius:6px;padding:10px;resize:vertical}
+#cc label{margin-right:14px;white-space:nowrap}#rep th,#rep td{text-align:left}.sg td{background:#eef2f7;font-weight:700;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+[hidden]{display:none!important}
+</style><style>
+body{background:#eef1f6}header{background:linear-gradient(120deg,#0f2744,#1f5a96);color:#fff;padding:18px 20px;border-radius:14px}header small{color:#cfe0f5}header .btn{background:#fff;color:#14365c;font-weight:700}
+.c{border-radius:12px;box-shadow:0 3px 10px #14365c14;border-top:4px solid #1f5a96;flex:1}.box{border-radius:12px;box-shadow:0 3px 10px #14365c14}
+#x{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}.p{background:#fff;border-radius:12px;padding:14px;box-shadow:0 3px 10px #14365c14;min-width:0}.p h3{margin:0 0 8px;font-size:15px}
+.tr{background:#e3e8ef;border-radius:8px;height:10px;overflow:hidden;margin:3px 0 8px}.tr i{display:block;height:100%}
+#qid{width:100%;padding:13px;font:16px system-ui;border:2px solid #1f5a96;border-radius:10px;margin-top:12px}.hit{background:#fff;border-left:8px solid;border-radius:8px;padding:10px 14px;margin-top:6px}
+@media(max-width:600px){body{padding:8px}.bar select,.bar input[type=search]{flex:1 1 100%}.c{min-width:40%}.c b{font-size:21px}}
+@media print{#qid,#qr,#x{display:none!important}}
+</style><style id="estilo">
+/* 1. Colores */
+:root{--bg:#f4f7fb;--line:#dfe6ef;--brand:#1268b3;--side:#111827;--side2:#1f2937}
+/* 2. Fondo y letra */
+body{background:var(--bg);font-family:Segoe UI,Arial,sans-serif}
+header{background:#fff;color:#182230;border:1px solid var(--line)}header small{color:#667085}
+/* 3. Tarjetas */
+.c,.box,.p{border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px #1018280a}
+.btn{border-radius:9px}
+/* 4. Menú lateral (solo pantallas anchas) */
+@media screen and (min-width:1000px){
+body{padding-left:250px}
+.tabs{position:fixed;left:0;top:0;bottom:0;width:230px;background:var(--side);display:flex;flex-direction:column;gap:7px;padding:24px 12px;margin:0;border:0;z-index:20}
+.tabs::before{content:"PANEL HU";color:#fff;font-weight:800;font-size:20px;padding:0 12px 18px}
+.tabs button{width:100%;text-align:left;border:0;border-radius:9px;padding:11px 12px;background:transparent;color:#cbd5e1;cursor:pointer}
+.tabs button.on,.tabs button:hover{background:var(--side2);color:#fff}
+}
+</style>
+</head><body>
+<header><div><h1>Piezas sin HU por hora de ingreso</h1><small id="src"></small></div>
+<label class="btn">Cargar TMS nuevo<input id="f" type="file" accept=".csv" hidden></label></header>
+<input id="qid" class="noprint" placeholder="🔎 Escaneá o pegá uno o varios Shipment ID"><div id="qr"></div>
+<nav class="tabs"><button class="on" data-v="v1">Panel</button><button data-v="v2">Para enviar</button><button data-v="v3">Reporte gerencial</button></nav>
+<div class="bar noprint" id="gb"><select id="day"></select><input type="search" id="q" placeholder="Buscar subca"><select id="ord"><option value="t">Ordenar por cantidad</option><option value="a">Ordenar por nombre</option></select>
+<select id="ol"><option value="">Todas las olas</option></select>
+<select id="tp"><option value="">Paquetería y voluminoso</option><option value="P">Solo paquetería</option><option value="V">Solo voluminoso</option></select>
+<select id="rule"><option value="all">Voluminoso: +20 kg o las 3 medidas +50 cm</option><option value="any">Voluminoso: +20 kg o alguna medida +50 cm</option></select>
+<select id="st"><option value="">Todos los Hub Status</option></select>
+<select id="sd"><option value="">Todos los estados de envío</option></select></div>
+<div id="v1"><div class="k" id="k"></div><div id="x"></div>
+<h2>Pendientes por ola <small>(tocá una ola para ver solo sus subcas y piezas)</small></h2><div class="box"><table id="o"></table></div>
+<h2>Sin HU por subca y hora <small>(tocá un número para ver las piezas)</small></h2><div class="box"><table id="m"></table></div>
+<h2 id="dt">Detalle de piezas</h2><div class="bar"><button class="btn g" id="all">Ver todas</button><button class="btn g" id="dl">Descargar detalle (CSV)</button></div><div class="box"><table id="d"></table></div></div>
+<div id="v2" hidden>
+<div class="bar noprint"><b>Hora de ingreso:</b><span id="hs"></span></div>
+<div class="bar noprint"><b>Ola:</b><span id="os"></span></div>
+<div id="sdnote" class="m noprint"></div>
+<section class="box blk noprint"><h2>1) Resumen: pendientes por ola y subca</h2>
+<div class="bar" style="margin-top:0"><button class="btn" id="cp">Copiar texto</button><button class="btn" id="ci">Copiar imagen</button><button class="btn g" id="di">Descargar imagen</button><label><input type="checkbox" id="cs" checked> Con subcas en la imagen</label></div>
+<textarea id="tx" rows="11" readonly></textarea>
+<canvas id="cv" style="width:100%;max-width:900px;height:auto;display:block;margin-top:12px"></canvas></section>
+<section class="box blk noprint"><h2>2) Detalle de piezas para localizarlas</h2>
+<div class="bar" style="margin-top:0"><b>Datos a incluir:</b><span id="cc"></span></div>
+<div class="bar"><button class="btn" id="cw">Copiar para WhatsApp</button><button class="btn" id="ct">Copiar tabla (pegar en Excel)</button><button class="btn g" id="dh">Descargar CSV</button><button class="btn g" id="pr">Imprimir / guardar PDF</button></div>
+<small id="dnote"></small></section>
+<div id="rep"></div></div>
+<div id="v3" hidden>
+<div class="bar noprint"><label class="btn">Cargar jornada anterior (TMS .csv)<input id="f3" type="file" accept=".csv" hidden></label><button class="btn g" id="u3">Usar la base del Panel</button><span class="m" id="s3"></span></div>
+<div id="e3" class="m" style="padding:30px 0">Cargá el TMS de la jornada anterior (el mismo CSV que usás en el Panel) para armar el reporte.</div>
+<div id="c3" hidden>
+<div class="bar noprint"><b>Jornada:</b><select id="d3"></select><select id="r3"></select></div>
+<div class="bar noprint"><b>Olas:</b><span id="o3"></span><span id="p3"><button class="hb" data-p="all">Todas</button> <button class="hb" data-p="main">Sin Verde ni Meli Air</button></span></div>
+<div class="bar noprint"><button class="btn" id="ci3">Copiar imagen</button><button class="btn g" id="di3">Descargar imagen</button><button class="btn g" id="pr3">Imprimir / guardar PDF</button><button class="btn g" id="ct3">Copiar texto</button><button class="btn g" id="dd3">Descargar detalle (CSV)</button></div>
+<canvas id="cv3" style="width:100%;max-width:900px;height:auto;display:block;background:#fff;border:1px solid #dde3ea"></canvas>
+</div></div>
+<script>
+const OLAS=[['ROJO','#d32f2f','OCS060 OCS061 SSR1 SRF1 SCO2 SCO1 SER1 SBH1 SVI1 SGU1 SSR1_X OCS070 SBH1_X SVI1_X SCZ1 STD1 STQ1 SCS3 SCK1'],['ROSA','#e0457b','OCS062 SMQ1 OCS064 OCS066 SRU2 SRU1 SLA1 SCF4 SBU5 SBU1 SJN1 SPG1 SPN1'],['AMARILLO','#f5b400','HOP300 OCS067 SBU6 SRV1 SST1 SRO1 SJU1 SSF1 SSF1_X STW1 SRO2 SBU2 SCF2 AND011 SBU3_1 SBC1 SCF3 SBU4 SRG1 SRO2_X SDE1 SBU3_2 STU1 STU1_X SUS1 AND010'],['AZUL','#1976d2','COR125 SRE1 OCS052 SPS1 PCK350_ SRE1_X AND040 SNQ1 AND025 AND027 AND028 AND029 AND030 AND031 AND032 AND033 AND034 SNQ2 SLB1 SLR1 SCO1_X COR140 PCK390_ SNQ3 SMC1'],['VERDE','#2e7d32','SME1 SSJ1 SLU1 SME1_X FBA1_R SUS1_C FBA4_R SBU9 SBU10 SBU11 FBA3_R'],['MELI AIR','#37474f','SNQ1_A SNQ2_A STW1_A SRV1_A SNQ3_A'],['SIN OLA','#8a94a3','']];
+const OM={};OLAS.forEach(o=>o[2].split(' ').forEach(z=>OM[z]=o[0]));const ola=z=>OM[z.toUpperCase()]||'SIN OLA';
+let D=null, sel={}, shown=[];
+const $=i=>document.getElementById(i), N=n=>n.toLocaleString('es-AR'), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function parse(t){t=t.replace(/^\uFEFF/,'');const sep=t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length?';':',';const R=[];let r=[],v='',q=false;
+for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=c}else if(c=='"')q=true;else if(c==sep){r.push(v);v=''}else if(c=='\n'){r.push(v);R.push(r);r=[];v=''}else if(c!='\r')v+=c}
+if(v||r.length){r.push(v);R.push(r)}return R}
+function build(text,name){const R=parse(text),H=R.shift().map(s=>s.trim());
+const need=['Shipment ID','Inbound Date Included','Labeling Zone','Outbound ID','Outbound Date Opened','Outbound Included Date','Outbound Date Closed','Hub Status','Weight','Height','Length','Width'];
+const miss=need.filter(n=>!H.includes(n));if(miss.length)throw Error('Faltan columnas: '+miss.join(', '));
+const g=(r,n)=>(r[H.indexOf(n)]||'').trim(),tot={},totO={},P=[],seen=new Set();let noIn=0,canc=0;
+for(const r of R){const id=g(r,'Shipment ID');if(!id||seen.has(id))continue;seen.add(id);
+const st=g(r,'Hub Status');if(st=='cancelled'){canc++;continue}
+const m=g(r,'Inbound Date Included').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d\d)/);if(!m){noIn++;continue}
+const day=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'),h=+m[4],z=g(r,'Labeling Zone')||'(sin subca)';
+tot[day+'|'+h]=(tot[day+'|'+h]||0)+1;{const ko=day+'|'+h+'|'+ola(z);totO[ko]=(totO[ko]||0)+1}
+if(['Outbound ID','Outbound Date Opened','Outbound Included Date','Outbound Date Closed'].some(n=>g(r,n)))continue;
+P.push([id,day,h,m[4].padStart(2,'0')+':'+m[5],z,st,g(r,'Truck ID'),g(r,'Inbound Dock ID'),g(r,'Inbound User ID'),+g(r,'Weight')||0,+g(r,'Height')||0,+g(r,'Length')||0,+g(r,'Width')||0,g(r,'Inbound Carrier Name'),g(r,'Status Description')])}
+return{name,tot,totO,P,noIn,canc}}
+const sdOk=p=>{const s=$('sd').value;return !s||(p[14]||'-')==s};
+const vol=p=>{const m=[p[10],p[11],p[12]],f=x=>x>50;return p[9]>20000||($('rule').value=='any'?m.some(f):m.every(f))};
+function opts(){const days=[...new Set(Object.keys(D.tot).map(k=>k.split('|')[0]))].sort();
+$('day').innerHTML=(days.length>1?'<option value="">Todos los días</option>':'')+days.map(d=>`<option value="${d}">${d.split('-').reverse().join('/')}</option>`).join('');
+$('day').value=days.at(-1)||'';$('ol').innerHTML='<option value="">Todas las olas</option>'+OLAS.map(o=>`<option>${o[0]}</option>`).join('');
+$('st').innerHTML='<option value="">Todos los Hub Status</option>'+[...new Set(D.P.map(p=>p[5]))].sort().map(s=>`<option>${esc(s)}</option>`).join('')+'';$('sd').innerHTML='<option value="">Todos los estados de envío</option>'+[...new Set(D.P.map(p=>p[14]||'-'))].sort().map(s=>`<option value="${esc(s)}">${esc(s=='-'?'(sin estado)':s)}</option>`).join('');sel={};render()}
+let HS=new Set(),R=[],msg='',dmsg='';
+const COLS=[['hora','Hora de ingreso',p=>p[3],1],['camion','Camión',p=>p[6],1],['doca','Doca',p=>p[7],1],['carrier','Transportista',p=>p[13],1],['user','Usuario que ingresó',p=>p[8],0],['estado','Estado del envío',p=>p[14],0],['med','Peso y medidas',p=>`${(p[9]/1000).toLocaleString('es-AR')} kg · ${p[10]}x${p[11]}x${p[12]} cm`,0]];
+$('cc').innerHTML=COLS.map(c=>`<label><input type="checkbox" id="c_${c[0]}" ${c[3]?'checked':''}> ${c[1]}</label>`).join('');
+const tipo=p=>vol(p)?'Voluminoso':'Paquetería',selCols=()=>COLS.filter(c=>$('c_'+c[0]).checked);
+const srt=(a,b)=>OLAS.findIndex(o=>o[0]==ola(a[4]))-OLAS.findIndex(o=>o[0]==ola(b[4]))||a[4].localeCompare(b[4],'es',{numeric:true})||a[1].localeCompare(b[1])||a[3].localeCompare(b[3]);
+const rowsOut=()=>[['Ola','Subca','Shipment ID','Tipo',...selCols().map(c=>c[1])],...R.map(p=>[ola(p[4]),p[4],p[0],tipo(p),...selCols().map(c=>c[2](p))])];
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}const o=b.textContent;b.textContent='Copiado ✓';setTimeout(()=>b.textContent=o,1600)};
+const dl=(rows,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download=name;a.click()};
+function report(fb,hours){
+HS=new Set([...HS].filter(h=>hours.includes(h)));if(!HS.size&&hours.length)HS.add(hours[0]);
+$('hs').innerHTML=hours.map(h=>`<button class="hb ${HS.has(h)?'on':''}" data-h="${h}">${h}:00</button>`).join(' ')+' <button class="hb" data-h="all">Todas</button>';
+const ov=$('ol').value,byH=fb.filter(p=>HS.has(p[2])),cnt=o=>byH.filter(p=>ola(p[4])==o).length;
+$('os').innerHTML=`<button class="hb ${ov?'':'on'}" data-o="">Todas (${N(byH.length)})</button> `+OLAS.filter(o=>o[0]!='SIN OLA'||cnt(o[0])).map(o=>{const on=ov==o[0],fg=o[0]=='AMARILLO'?'#17212f':'#fff';return`<button class="hb" data-o="${o[0]}" style="border-color:${o[1]};${on?`background:${o[1]};color:${fg}`:''}">${o[0]} (${N(cnt(o[0]))})</button>`}).join(' ');
+R=byH.filter(p=>!ov||ola(p[4])==ov).sort(srt);
+const hrs=[...HS].sort((a,b)=>a-b),hl=hrs.map(h=>h+':00').join(' · '),dayL=$('day').value?$('day').value.split('-').reverse().join('/'):'todos los días',v=R.filter(vol).length,multi=hrs.length>1;
+const groups=OLAS.map(o=>({o,l:R.filter(p=>ola(p[4])==o[0])})).filter(g=>g.l.length);
+const pu=R.filter(p=>p[14]=='picked_up').length;
+$('sdnote').innerHTML=pu?`ℹ️ ${N(pu)} de estas ${N(R.length)} piezas tienen estado de envío <b>picked_up</b> (el resto in_hub). Podés separarlas con el filtro de estados de envío de arriba.`:'';
+msg=`*PENDIENTES SIN HU* · ingreso ${hl} · ${dayL}\nTotal: *${N(R.length)}* (paquetería ${N(R.length-v)} / voluminoso ${N(v)})\n`;
+for(const g of groups){const lv=g.l.filter(vol).length;
+msg+=`\n*${g.o[0]}* · ${N(g.l.length)}`+(lv?` (vol. ${N(lv)})`:'')+'\n';
+if(multi)msg+=hrs.map(h=>`${h}h: ${g.l.filter(p=>p[2]==h).length}`).join(' · ')+'\n';
+const m={};g.l.forEach(p=>{const s=m[p[4]]??={t:0,v:0};s.t++;s.v+=vol(p)});
+msg+=Object.entries(m).sort((a,b)=>b[1].t-a[1].t).map(([z,s])=>`${z}: ${s.t}`+(s.v?` (vol. ${s.v})`:'')).join('\n')+'\n'}
+$('tx').value=msg.trim();
+if($('v2').hidden){$('rep').innerHTML='';return}
+const sc=selCols(),lab=(c,p)=>{const x=c[2](p);return x?(c[0]=='camion'?'Camión ':c[0]=='doca'?'Doca ':'')+x:''};
+dmsg=`*DETALLE DE PIEZAS SIN HU* · ingreso ${hl} · ${dayL}\n${N(R.length)} piezas (paquetería ${N(R.length-v)} / voluminoso ${N(v)})\n`;
+let rep=`<h3>Detalle de piezas sin HU · ingreso ${hl}</h3><div class="m">${dayL} · ${N(R.length)} piezas (paquetería ${N(R.length-v)} / voluminoso ${N(v)})</div>`;
+for(const g of groups){
+rep+=`<div class="ot" style="background:${g.o[1]};color:${g.o[0]=='AMARILLO'?'#17212f':'#fff'}">OLA ${g.o[0]} · ${N(g.l.length)} piezas</div><table><thead><tr><th>✓</th><th>Shipment ID</th><th>Tipo</th>${sc.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>`;
+dmsg+=`\n*OLA ${g.o[0]}* (${N(g.l.length)})\n`;
+for(const z of [...new Set(g.l.map(p=>p[4]))]){const l=g.l.filter(p=>p[4]==z);
+rep+=`<tr class="sg"><td colspan="${3+sc.length}">${esc(z)} · ${N(l.length)} pieza${l.length>1?'s':''}</td></tr>`;
+dmsg+=`\n_${z}_ (${l.length})\n`;
+for(const p of l){rep+=`<tr><td>☐</td><td>${esc(p[0])}</td><td>${vol(p)?'<b>VOLUMINOSO</b>':'Paquetería'}</td>${sc.map(c=>`<td>${esc(c[2](p))}</td>`).join('')}</tr>`;
+dmsg+=[p[0],vol(p)?'VOL':'PAQ',...sc.map(c=>lab(c,p))].filter(Boolean).join(' · ')+'\n'}}
+rep+='</tbody></table>'}
+$('rep').innerHTML=rep;
+$('dnote').textContent=`Texto de WhatsApp: ${N(dmsg.length)} caracteres.`+(dmsg.length>60000?' ⚠️ Supera el límite de WhatsApp (~65.000): elegí una ola u hora, o usá Excel / PDF.':'');
+draw(dayL)}
+function draw(day){const cv=$('cv'),x=cv.getContext('2d'),W=900,hr=[...HS].sort((a,b)=>a-b),full=$('cs').checked;
+const G=OLAS.map(o=>{const l=R.filter(p=>ola(p[4])==o[0]),m={};l.forEach(p=>m[p[4]]=(m[p[4]]||0)+1);return{o,l,v:l.filter(vol).length,s:Object.entries(m).sort((a,b)=>b[1]-a[1])}}).filter(g=>g.l.length);
+const multi=hr.length>1,cols=[...(multi?hr.map(h=>[h+' h',l=>l.filter(p=>p[2]==h).length]):[]),['Paquet.',l=>l.filter(p=>!vol(p)).length],['Volum.',l=>l.filter(vol).length],['TOTAL',l=>l.length]];
+const n=Math.max(1,G.length),per=Math.min(n,6),rows=Math.max(0,...G.map(g=>g.s.length));
+const top=96,th=34,sumH=th*(G.length+2),H=top+sumH+(full&&G.length?18+44+rows*24+12:0)+20;
+cv.width=W*2;cv.height=H*2;x.setTransform(2,0,0,2,0,0);
+const box=(a,b,c,d,f)=>{x.fillStyle=f;x.fillRect(a,b,c,d)},tx=(t,a,b,sz,f='#17212f',al='left',bold=true)=>{x.font=`${bold?700:400} ${sz}px system-ui,Segoe UI,Arial,sans-serif`;x.fillStyle=f;x.textAlign=al;x.textBaseline='middle';x.fillText(t,a,b)};
+box(0,0,W,H,'#fff');box(0,0,W,80,'#14365c');
+tx('PENDIENTES SIN HU',20,28,26,'#fff');tx(`Ingreso ${hr.map(h=>h+':00').join(' · ')}  |  ${day}`,20,58,hr.length>6?13:16,'#cfe0f5');
+tx(N(R.length),W-20,34,34,'#fff','right');tx('piezas',W-20,62,14,'#cfe0f5','right');
+const first=200,cw=(W-40-first)/cols.length,line=(y,label,l,bg,fg,mark)=>{box(20,y,W-40,th-2,bg);if(mark)box(20,y,8,th-2,mark);tx(label,38,y+th/2,15,fg);cols.forEach((c,i)=>tx(N(c[1](l)),20+first+cw*i+cw/2,y+th/2,cols.length>7?13:16,fg,'center',i==cols.length-1||label=='TOTAL'))};
+box(20,top,W-40,th-2,'#dde3ea');tx('OLA',38,top+th/2,13);cols.forEach((c,i)=>tx(c[0],20+first+cw*i+cw/2,top+th/2,13,'#17212f','center'));
+G.forEach((g,i)=>line(top+th*(i+1),g.o[0],g.l,i%2?'#f3f5f8':'#fff','#17212f',g.o[1]));
+line(top+th*(G.length+1),'TOTAL',R,'#14365c','#fff');
+if(full&&G.length){const y=top+sumH+18,w=(W-40-(per-1)*6)/per;G.forEach((g,i)=>{const a=20+i*(w+6);box(a,y,w,44+rows*24+6,g.o[1]+'22');box(a,y,w,40,g.o[1]);const fg=g.o[0]=='AMARILLO'?'#17212f':'#fff';tx(g.o[0],a+w/2,y+14,15,fg,'center');tx(N(g.l.length)+' pzas',a+w/2,y+30,12,fg,'center');
+g.s.forEach(([z,c],j)=>{const b=y+44+j*24;box(a+4,b,w-8,22,'#fff');tx(z,a+10,b+11,12,'#17212f','left',false);tx(N(c),a+w-10,b+11,13,'#17212f','right')})})}}
+function render(){const day=$('day').value,q=$('q').value.trim().toUpperCase(),st=$('st').value;
+const ov=$('ol').value;
+const base=D.P.filter(p=>(!day||p[1]==day)&&(!st||p[5]==st)&&sdOk(p)&&p[4].toUpperCase().includes(q));
+const rows=OLAS.map(o=>{const l=base.filter(p=>ola(p[4])==o[0]);return{o,t:l.length,v:l.filter(vol).length}}).filter(x=>x.o[0]!='SIN OLA'||x.t);
+const bt=base.length,bv=base.filter(vol).length;
+$('o').innerHTML='<thead><tr><th>Ola</th><th>Paquetería</th><th>Voluminoso</th><th>Total pendiente</th></tr></thead><tbody>'+rows.map(x=>`<tr data-o="${x.o[0]}" style="cursor:pointer;${ov==x.o[0]?'background:#e3ecf8':''}"><td style="border-left:10px solid ${x.o[1]}"><b>${x.o[0]}</b></td><td>${N(x.t-x.v)}</td><td>${N(x.v)}</td><td><b>${N(x.t)}</b></td></tr>`).join('')+`</tbody><tfoot><tr><td>Total</td><td>${N(bt-bv)}</td><td>${N(bv)}</td><td>${N(bt)}</td></tr></tfoot>`;
+const P=D.P.filter(p=>(!ov||ola(p[4])==ov)&&(!day||p[1]==day)&&(!st||p[5]==st)&&sdOk(p)&&(!$('tp').value||vol(p)==($('tp').value=='V'))&&p[4].toUpperCase().includes(q));
+const tk=Object.keys(D.tot).filter(k=>!day||k.startsWith(day)),hours=[...new Set(tk.map(k=>+k.split('|')[1]))].sort((a,b)=>a-b);
+const all=D.P.filter(p=>!day||p[1]==day).length,ing=tk.reduce((s,k)=>s+D.tot[k],0);
+const Z={},hc={};for(const p of P){const z=Z[p[4]]??={t:0};z[p[2]]=(z[p[2]]||0)+1;z.t++;z.v=(z.v||0)+vol(p);hc[p[2]]=(hc[p[2]]||0)+1}
+const names=Object.keys(Z).sort((a,b)=>$('ord').value=='a'?a.localeCompare(b,'es',{numeric:true}):Z[b].t-Z[a].t);
+const max=Math.max(1,...names.flatMap(n=>hours.map(h=>Z[n][h]||0)));
+const card=(t,v,s)=>`<div class="c"><span class="m">${t}</span><b>${v}</b><small>${s}</small></div>`;
+$('k').innerHTML=card('Ingresadas',N(ing),'con hora de ingreso')+card('Sin HU',N(all),ing?(all/ing*100).toFixed(1).replace('.',',')+'% de lo ingresado':'')+card('Paquetería sin HU',N(D.P.filter(p=>(!day||p[1]==day)&&!vol(p)).length),'pendientes')+card('Voluminoso sin HU',N(D.P.filter(p=>(!day||p[1]==day)&&vol(p)).length),'pendientes')+card('Con HU',N(ing-all),'include, open o closed')+card('Subcas con pendientes',names.length,q||st?'según filtro':'sin HU');
+const cell=(z,h,v,style='')=>v?`<td class="n" data-z="${esc(z)}" data-h="${h}" style="${style}">${N(v)}</td>`:'<td class="m">·</td>';
+$('m').innerHTML=`<thead><tr><th>Subca</th>${hours.map(h=>`<th>${h}:00</th>`).join('')}<th>Paquetería</th><th>Volumin.</th><th>Total</th></tr></thead><tbody>`+
+OLAS.map(o=>{const g=names.filter(n=>ola(n)==o[0]);if(!g.length)return'';const sum=f=>g.reduce((a,n)=>a+f(Z[n]),0);return`<tr style="background:${o[1]}33;font-weight:700"><td style="border-left:10px solid ${o[1]}">OLA ${o[0]}</td>${hours.map(h=>`<td>${N(sum(z=>z[h]||0))}</td>`).join('')}<td>${N(sum(z=>z.t-z.v))}</td><td>${N(sum(z=>z.v))}</td><td>${N(sum(z=>z.t))}</td></tr>`+g.map(n=>`<tr><td><b>${esc(n)}</b></td>${hours.map(h=>{const v=Z[n][h]||0,a=v/max;return cell(n,h,v,`background:rgba(226,110,30,${.12+a*.75})`)}).join('')}<td>${N(Z[n].t-Z[n].v)}</td><td>${N(Z[n].v)}</td>${cell(n,'',Z[n].t,'font-weight:700')}</tr>`).join('')}).join('')+
+`</tbody><tfoot><tr><td>Total sin HU</td>${hours.map(h=>cell('',h,hc[h]||0)).join('')}<td>${N(P.filter(p=>!vol(p)).length)}</td><td>${N(P.filter(vol).length)}</td>${cell('','',P.length)}</tr>
+<tr><td>Subcas con pendientes</td>${hours.map(h=>`<td>${names.filter(n=>Z[n][h]).length}</td>`).join('')}<td></td><td></td><td>${names.length}</td></tr></tfoot>`;
+report(D.P.filter(p=>(!day||p[1]==day)&&(!st||p[5]==st)&&sdOk(p)&&(!$('tp').value||vol(p)==($('tp').value=='V'))&&p[4].toUpperCase().includes(q)),hours);
+shown=P.filter(p=>(!sel.z||p[4]==sel.z)&&(sel.h==null||sel.h===''||p[2]==sel.h)).sort((a,b)=>OLAS.findIndex(o=>o[0]==ola(a[4]))-OLAS.findIndex(o=>o[0]==ola(b[4]))||a[4].localeCompare(b[4])||a[1].localeCompare(b[1])||a[3].localeCompare(b[3]));
+$('dt').textContent=`Detalle: ${N(shown.length)} piezas${sel.z?' · '+sel.z:''}${sel.h!=null&&sel.h!==''?' · '+sel.h+':00':''}${shown.length>500?' (se ven 500; la descarga trae todas)':''}`;
+$('d').innerHTML='<thead><tr>'+['Shipment ID','Ingreso','Ola','Subca','Hub Status','Camión','Doca','Usuario','Tipo','Kg','Alto x Largo x Ancho (cm)'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+
+shown.slice(0,500).map(p=>'<tr>'+[p[0],p[3],ola(p[4]),p[4],p[5],p[6],p[7],p[8],vol(p)?'Voluminoso':'Paquetería',(p[9]/1000).toLocaleString('es-AR'),p.slice(10,13).join(' x ')].map(x=>`<td>${esc(x)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+$('src').textContent=`Base: ${D.name} · excluidas ${D.canc} canceladas y ${D.noIn} sin ingreso`}
+['day','ord','st','sd','tp','rule','ol'].forEach(i=>$(i).onchange=()=>{if(i!='ord')sel={};render()});$('q').oninput=()=>{sel={};render()};
+$('m').onclick=e=>{const c=e.target.closest('td.n');if(!c)return;sel={z:c.dataset.z,h:c.dataset.h};render();$('dt').scrollIntoView({behavior:'smooth'})};
+$('o').onclick=e=>{const t=e.target.closest('tr[data-o]');if(!t)return;$('ol').value=$('ol').value==t.dataset.o?'':t.dataset.o;sel={};render()};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));const v=b.dataset.v;['v1','v2','v3'].forEach(k=>$(k).hidden=v!=k);$('gb').hidden=v=='v3';$('qid').hidden=$('qr').hidden=v=='v3';if(v=='v2')render();if(v=='v3'){$('r3').value=$('rule').value;render3()}};
+$('hs').onclick=e=>{const b=e.target.closest('.hb');if(!b)return;if(b.dataset.h=='all')$('hs').querySelectorAll('.hb').forEach(x=>x.dataset.h!='all'&&HS.add(+x.dataset.h));else{const h=+b.dataset.h;HS.has(h)&&HS.size>1?HS.delete(h):HS.add(h)}render()};
+$('os').onclick=e=>{const b=e.target.closest('.hb');if(!b)return;$('ol').value=b.dataset.o;sel={};render()};
+$('cc').onchange=$('cs').onchange=render;
+const imgName=()=>'pendientes_'+[...HS].sort().join('-')+'hs.png',saveImg=()=>{const a=document.createElement('a');a.href=$('cv').toDataURL('image/png');a.download=imgName();a.click()};
+$('di').onclick=saveImg;
+$('ci').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(k=>$('cv').toBlob(k,'image/png'))})]);$('ci').textContent='Copiada ✓ pegala con Ctrl+V'}catch(e){saveImg();$('ci').textContent='Se descargó la imagen'}setTimeout(()=>$('ci').textContent='Copiar imagen',2500)};
+$('cp').onclick=()=>copy(msg.trim(),$('cp'));
+$('cw').onclick=()=>copy(dmsg.trim(),$('cw'));
+$('ct').onclick=()=>copy(rowsOut().map(r=>r.join('\t')).join('\n'),$('ct'));
+$('dh').onclick=()=>dl(rowsOut(),'detalle_pendientes_'+[...HS].sort((a,b)=>a-b).join('-')+'hs.csv');
+$('pr').onclick=()=>window.print();
+$('all').onclick=()=>{sel={};render()};
+$('dl').onclick=()=>{const rows=[['Shipment ID','Fecha','Ingreso','Ola','Subca','Hub Status','Camion','Doca','Usuario','Tipo','Peso g','Alto','Largo','Ancho'],...shown.map(p=>[p[0],p[1],p[3],ola(p[4]),p[4],p[5],p[6],p[7],p[8],vol(p)?'Voluminoso':'Paqueteria',p[9],p[10],p[11],p[12]])];
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download='piezas_sin_HU.csv';a.click()};
+$('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{D=build(await f.text(),f.name);$('q').value='';opts()}catch(x){alert(x.message)}e.target.value=''};
+
+let D2=null,OS3=new Set(),msg3='';
+const fmtDay=d=>d.split('-').reverse().join('/'),pc=(a,b)=>b?(a/b*100).toFixed(1).replace('.',',')+'%':'—';
+$('r3').innerHTML=$('rule').innerHTML;
+const sumDay=x=>Object.entries(D2.tot).filter(([k])=>k.startsWith(x+'|')).reduce((a,[,v])=>a+v,0);
+function load2(d){D2=d;const days=[...new Set(Object.keys(D2.tot).map(k=>k.split('|')[0]))].sort();
+$('d3').innerHTML=days.map(x=>`<option value="${x}">${fmtDay(x)}</option>`).join('');$('d3').value=days.slice().sort((a,b)=>sumDay(b)-sumDay(a))[0]||'';
+OS3=new Set(OLAS.map(o=>o[0]));$('s3').textContent='Base: '+d.name;render3()}
+function calc3(){const day=$('d3').value,T=[];
+for(const [k,v] of Object.entries(D2.totO)){const [d,h,o]=k.split('|');if(d==day)T.push([+h,o,v])}
+const olasD=OLAS.filter(o=>T.some(t=>t[1]==o[0])),sel=olasD.filter(o=>OS3.has(o[0]));
+const P=D2.P.filter(p=>p[1]==day&&OS3.has(ola(p[4]))).sort(srt);
+const hrs=[...new Set(T.filter(t=>OS3.has(t[1])).map(t=>t[0]))].sort((a,b)=>a-b);
+const H=hrs.map(h=>{const ing=T.filter(t=>t[0]==h&&OS3.has(t[1])).reduce((a,t)=>a+t[2],0),l=P.filter(p=>p[2]==h),v=l.filter(vol).length;return{h,ing,sin:l.length,paq:l.length-v,vol:v,man:ing-l.length}});
+const O=sel.map(o=>{const l=P.filter(p=>ola(p[4])==o[0]),ing=T.filter(t=>t[1]==o[0]).reduce((a,t)=>a+t[2],0),v=l.filter(vol).length;return{o,ing,sin:l.length,vol:v,paq:l.length-v,byH:hrs.map(h=>l.filter(p=>p[2]==h).length)}});
+const S={};P.forEach(p=>{const s=S[p[4]]??={z:p[4],t:0,v:0};s.t++;s.v+=vol(p)});
+const top=Object.values(S).sort((a,b)=>b.t-a.t).slice(0,10),ing=H.reduce((a,x)=>a+x.ing,0),v=P.filter(vol).length;
+return{day,olasD,sel,P,H,O,top,hrs,ing,sin:P.length,vol:v,paq:P.length-v}}
+function render3(){const has=!!D2;$('c3').hidden=!has;$('e3').hidden=has;if(!has)return;
+const c=calc3();
+$('o3').innerHTML=c.olasD.map(o=>{const on=OS3.has(o[0]),fg=o[0]=='AMARILLO'?'#17212f':'#fff';return`<button class="hb" data-o="${o[0]}" style="border-color:${o[1]};${on?`background:${o[1]};color:${fg}`:'color:#8a94a3'}">${on?'✓ ':''}${o[0]} (${N(D2.P.filter(p=>p[1]==c.day&&ola(p[4])==o[0]).length)})</button>`}).join(' ');
+draw3(c);msg3=text3(c)}
+function concl(c){if(!c.sin)return['No hay piezas sin manifestar con las olas elegidas.'];
+const h=[...c.H].sort((a,b)=>b.sin-a.sin)[0],ol=[...c.O].sort((a,b)=>b.sin-a.sin)[0],t=c.top.slice(0,3);
+return[`Se manifestó el ${pc(c.ing-c.sin,c.ing)} de lo ingresado; faltan ${N(c.sin)} piezas.`,
+`La ola ${ol.o[0]} concentra más pendientes: ${N(ol.sin)} (${pc(ol.sin,c.sin)} del total).`,
+`La hora más crítica es la de las ${h.h}:00, con ${N(h.sin)} piezas sin manifestar.`,
+`Prioridad: ${t.map(s=>s.z).join(', ')} (${pc(t.reduce((a,s)=>a+s.t,0),c.sin)} de lo pendiente).`]}
+function text3(c){if(!c.sel.length)return'';
+let m=`*REPORTE SIN MANIFESTAR* · Jornada ${fmtDay(c.day)}\n${c.sel.length==c.olasD.length?'Todas las olas':'Olas: '+c.sel.map(o=>o[0]).join(', ')}\n\nIngresadas: ${N(c.ing)}\nManifestadas: ${N(c.ing-c.sin)}\n*Sin manifestar: ${N(c.sin)}* (${pc(c.sin,c.ing)})\nPaquetería ${N(c.paq)} / Voluminoso ${N(c.vol)}\n\n*Conclusiones*\n${concl(c).map(t=>'• '+t).join('\n')}\n\n*Sin manifestar por hora de ingreso*\n`;
+m+=c.H.map(r=>`${r.h}:00 → ${N(r.sin)} de ${N(r.ing)} (${pc(r.sin,r.ing)})`).join('\n');
+return m+'\n\n*Por ola*\n'+c.O.map(o=>`${o.o[0]}: ${N(o.sin)} de ${N(o.ing)} (${pc(o.sin,o.ing)})`).join('\n')}
+function ctx3(W,H){const cv=$('cv3');cv.width=W*2;cv.height=H*2;const x=cv.getContext('2d');x.setTransform(2,0,0,2,0,0);
+return{x,box:(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},tx:(t,a,b,sz,f='#17212f',al='left',bold=true)=>{x.font=`${bold?700:400} ${sz}px system-ui,Segoe UI,Arial,sans-serif`;x.fillStyle=f;x.textAlign=al;x.textBaseline='middle';x.fillText(t,a,b)}}}
+function draw3(c){const W=900,nh=c.H.length,no=c.O.length,nt=c.top.length;
+if(!c.olasD.length||!c.sel.length){const {box,tx}=ctx3(W,120);box(0,0,W,120,'#fff');tx(c.olasD.length?'Elegí al menos una ola para ver el reporte':'La base no tiene piezas con ingreso en esa jornada',W/2,60,16,'#5b6777','center');return}
+const C=concl(c),H=200+38+22*C.length+(22+26+28*nh+28+20)+(22+26+28*no+28+20)+(22+26+24*nt+20)+58;
+const {x,box,tx}=ctx3(W,H);box(0,0,W,H,'#fff');box(0,0,W,96,'#14365c');
+tx('REPORTE DE PIEZAS SIN MANIFESTAR',24,30,24,'#fff');tx('Jornada '+fmtDay(c.day),24,58,16,'#cfe0f5');
+let ol=c.sel.length==c.olasD.length?`Todas las olas (${c.sel.length})`:'Olas: '+c.sel.map(o=>o[0]).join(' · ');
+x.font='400 12px system-ui,Segoe UI,Arial,sans-serif';if(x.measureText(ol).width>560){while(x.measureText(ol+'…').width>560)ol=ol.slice(0,-1);ol+='…'}
+tx(ol,24,80,12,'#cfe0f5','left',false);tx(N(c.sin),W-24,36,40,'#fff','right');tx('sin manifestar',W-24,70,14,'#cfe0f5','right');
+const K=[['Ingresadas',N(c.ing),'piezas con ingreso',0],['Manifestadas',N(c.ing-c.sin),'con outbound (HU)',0],['Sin manifestar',N(c.sin),'sin outbound',1],['% sin manifestar',pc(c.sin,c.ing),'de lo ingresado',1],['Paq. / Volum.',`${N(c.paq)} / ${N(c.vol)}`,'sin manifestar',0]],tw=(W-48-40)/5;
+K.forEach((k,i)=>{const a=24+i*(tw+10);box(a,112,tw,72,k[3]?'#fdeee3':'#f3f6fa');box(a,112,4,72,k[3]?'#e26e1e':'#14365c');tx(k[0],a+14,128,11,'#5b6777','left',false);tx(k[1],a+14,153,i==4?20:26,k[3]?'#b8480a':'#14365c');tx(k[2],a+14,174,10,'#5b6777','left',false)});
+let y=200;box(24,y,W-48,22*C.length+22,'#f3f6fa');box(24,y,5,22*C.length+22,'#e26e1e');tx('CONCLUSIONES',40,y+14,12,'#14365c');C.forEach((t,i)=>tx('• '+t,40,y+34+22*i,13,'#17212f','left',false));y+=22*C.length+38;const sec=(t,leg)=>{tx(t,24,y+10,15,'#14365c');box(24,y+20,W-48,2,'#14365c');if(leg){box(W-210,y+5,10,10,'#14365c');tx('Paquetería',W-196,y+10,11,'#17212f','left',false);box(W-110,y+5,10,10,'#e26e1e');tx('Voluminoso',W-96,y+10,11,'#17212f','left',false)}y+=22};
+// 1) por hora
+sec('Sin manifestar por hora de ingreso',1);
+const w1=[70,95,95,95,75,70,70],h1=['HORA','INGRESADAS','MANIFESTADAS','SIN MANIF.','% SIN MANIF.','PAQ.','VOL.'],cx=[];let acc=24;w1.forEach(w=>{cx.push(acc+w/2);acc+=w});const bx=acc+14,bw=W-24-bx;
+box(24,y,W-48,26,'#dde3ea');h1.forEach((t,i)=>tx(t,i?cx[i]:30,y+13,10.5,'#17212f',i?'center':'left'));tx('SIN MANIFESTAR',bx,y+13,10.5,'#17212f');y+=26;
+const mx=Math.max(1,...c.H.map(r=>r.sin));
+c.H.forEach((r,i)=>{box(24,y,W-48,28,i%2?'#f3f5f8':'#fff');[r.h+':00',N(r.ing),N(r.man),N(r.sin),pc(r.sin,r.ing),N(r.paq),N(r.vol)].forEach((t,j)=>tx(t,j?cx[j]:30,y+14,13,j==3?'#b8480a':'#17212f',j?'center':'left',j==0||j==3));
+const pw=r.paq/mx*bw,vw=r.vol/mx*bw;box(bx,y+7,pw,14,'#14365c');box(bx+pw,y+7,vw,14,'#e26e1e');y+=28});
+box(24,y,W-48,28,'#14365c');['TOTAL',N(c.ing),N(c.ing-c.sin),N(c.sin),pc(c.sin,c.ing),N(c.paq),N(c.vol)].forEach((t,j)=>tx(t,j?cx[j]:30,y+14,13,'#fff',j?'center':'left'));y+=28+20;
+// 2) por ola y hora
+sec('Sin manifestar por ola y hora de ingreso');
+const nc=c.hrs.length+4,fw=120,cw=(W-48-fw)/nc,ccx=i=>24+fw+cw*(i+.5);
+box(24,y,W-48,26,'#dde3ea');tx('OLA',30,y+13,10.5);[...c.hrs.map(h=>h+':00'),'PAQ.','VOL.','TOTAL','% S/ING.'].forEach((t,i)=>tx(t,ccx(i),y+13,10.5,'#17212f','center'));y+=26;
+const mx2=Math.max(1,...c.O.flatMap(o=>o.byH));
+c.O.forEach((o,i)=>{box(24,y,W-48,28,i%2?'#f3f5f8':'#fff');box(24,y,6,28,o.o[1]);tx(o.o[0],40,y+14,13);
+o.byH.forEach((v,j)=>{if(v)box(24+fw+cw*j+2,y+2,cw-4,24,`rgba(226,110,30,${.08+v/mx2*.55})`);tx(N(v),ccx(j),y+14,12,'#17212f','center',!!v)});
+[N(o.paq),N(o.vol),N(o.sin),pc(o.sin,o.ing)].forEach((t,j)=>tx(t,ccx(c.hrs.length+j),y+14,12,j==2?'#b8480a':'#17212f','center',j==2));y+=28});
+box(24,y,W-48,28,'#14365c');tx('TOTAL',30,y+14,13,'#fff');[...c.H.map(r=>N(r.sin)),N(c.paq),N(c.vol),N(c.sin),pc(c.sin,c.ing)].forEach((t,i)=>tx(t,ccx(i),y+14,12,'#fff','center'));y+=28+20;
+// 3) top subcas
+sec('Subcas con más pendientes (top '+nt+')');
+const w3=[34,130,110,90,90,90],h3=['#','SUBCA','OLA','PAQ.','VOL.','TOTAL'],x3=[];acc=24;w3.forEach(w=>{x3.push(acc+w/2);acc+=w});const b3=acc+16,bw3=W-24-b3;
+box(24,y,W-48,26,'#dde3ea');h3.forEach((t,i)=>tx(t,x3[i],y+13,10.5,'#17212f','center'));y+=26;
+const mx3=Math.max(1,...c.top.map(s=>s.t));
+c.top.forEach((s,i)=>{box(24,y,W-48,24,i%2?'#f3f5f8':'#fff');const o=OLAS.find(o=>o[0]==ola(s.z));box(24,y,6,24,o[1]);[i+1,s.z,o[0],N(s.t-s.v),N(s.v),N(s.t)].forEach((t,j)=>tx(String(t),x3[j],y+12,12,j==5?'#b8480a':'#17212f','center',j==1||j==5));
+const pw=(s.t-s.v)/mx3*bw3,vw=s.v/mx3*bw3;box(b3,y+6,pw,12,'#14365c');box(b3+pw,y+6,vw,12,'#e26e1e');y+=24});
+y+=20;box(24,y,W-48,1,'#dde3ea');
+const now=new Date(),rl=$('r3').selectedOptions[0].text.replace('Voluminoso: ','');
+tx(`Base: ${D2.name} · Generado ${now.toLocaleDateString('es-AR')} ${now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}`,24,y+16,10.5,'#5b6777','left',false);
+tx(`Sin manifestar = pieza ingresada que no tiene outbound (HU) en el TMS. Voluminoso: ${rl}.`,24,y+34,10.5,'#5b6777','left',false)}
+$('f3').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load2(build(await f.text(),f.name))}catch(x){alert(x.message)}e.target.value=''};
+$('u3').onclick=()=>{if(!D){alert('No hay una base cargada en el Panel');return}load2(D)};
+$('d3').onchange=render3;
+$('r3').onchange=()=>{$('rule').value=$('r3').value;if(D)render();render3()};
+$('o3').onclick=e=>{const b=e.target.closest('.hb');if(!b)return;const o=b.dataset.o;OS3.has(o)?OS3.delete(o):OS3.add(o);render3()};
+$('p3').onclick=e=>{const b=e.target.closest('.hb');if(!b)return;OS3=new Set(OLAS.map(o=>o[0]).filter(n=>b.dataset.p=='all'||(n!='VERDE'&&n!='MELI AIR')));render3()};
+const img3=()=>{const a=document.createElement('a');a.href=$('cv3').toDataURL('image/png');a.download='reporte_sin_manifestar_'+$('d3').value+'.png';a.click()};
+$('di3').onclick=img3;
+$('ci3').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(k=>$('cv3').toBlob(k,'image/png'))})]);$('ci3').textContent='Copiada ✓ pegala con Ctrl+V'}catch(e){img3();$('ci3').textContent='Se descargó la imagen'}setTimeout(()=>$('ci3').textContent='Copiar imagen',2500)};
+$('pr3').onclick=()=>window.print();
+$('ct3').onclick=()=>copy(msg3,$('ct3'));
+$('dd3').onclick=()=>{const c=calc3();dl([['Ola','Subca','Shipment ID','Tipo','Hora ingreso','Camion','Doca','Transportista'],...c.P.map(p=>[ola(p[4]),p[4],p[0],tipo(p),p[3],p[6],p[7],p[13]])],'sin_manifestar_'+c.day+'.csv')};
+if(D)opts();
+</script><script>
+const KEY='panelHU_v1',ORIG=D;let PREV=null;
+const when=p=>new Date(p[1]+'T'+p[3]);
+const age=(p,ref)=>{const m=Math.max(0,Math.round((ref-when(p))/60000));return Math.floor(m/60)+' h '+m%60+' min'};
+const lastIn=()=>new Date(Math.max(0,...D.P.map(when)));
+const bar=(label,v,max,color)=>`<div>${esc(label)} <b style="float:right">${N(v)}</b></div><div class="tr"><i style="width:${max?v/max*100:0}%;background:${color}"></i></div>`;
+function diff(){if(!PREV)return null;const days=new Set(Object.keys(D.tot).map(k=>k.split('|')[0]));
+const old=PREV.P.filter(p=>days.has(p[1])),was=new Set(PREV.P.map(p=>p[0])),is=new Set(D.P.map(p=>p[0]));
+if(!old.length)return null;
+return{gone:old.filter(p=>!is.has(p[0])),stay:old.filter(p=>is.has(p[0])),add:D.P.filter(p=>!was.has(p[0]))}}
+function store(mode,fn){return new Promise((ok,no)=>{const o=indexedDB.open('panelHU',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onerror=()=>no(o.error);
+o.onsuccess=()=>{const t=o.result.transaction('s',mode),r=fn(t.objectStore('s'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)}})}
+function extra(){const day=$('day').value,ov=$('ol').value;
+const P=D.P.filter(p=>(!day||p[1]==day)&&(!ov||ola(p[4])==ov));
+const ing=Object.entries(D.tot).filter(([k])=>!day||k.startsWith(day)).reduce((a,[,v])=>a+v,0);
+const all=D.P.filter(p=>!day||p[1]==day).length,pct=ing?(ing-all)/ing*100:0;
+const z={};P.forEach(p=>z[p[4]]=(z[p[4]]||0)+1);const top=Object.entries(z).sort((a,b)=>b[1]-a[1]).slice(0,5),sum=top.reduce((a,t)=>a+t[1],0);
+const ref=lastIn(),old=[...P].sort((a,b)=>when(a)-when(b)).slice(0,5),d=diff();
+let h=`<div class="p"><h3>Avance de HU</h3><b style="font-size:34px">${pct.toFixed(1).replace('.',',')}%</b> con HU<div class="tr"><i style="width:${pct}%;background:#2e9e5b"></i></div><small>Quedan ${N(all)} de ${N(ing)} piezas del día elegido.</small></div>`;
+h+=`<div class="p"><h3>Dónde atacar primero</h3>${top.map(([n,v])=>bar(n+' · '+ola(n),v,top[0][1],(OLAS.find(o=>o[0]==ola(n))||[0,'#888'])[1])).join('')}<small>Estas subcas suman el ${P.length?Math.round(sum/P.length*100):0}% de lo pendiente.</small></div>`;
+h+=`<div class="p"><h3>Las más antiguas</h3>${old.map(p=>`<div>${esc(p[0])} · ${esc(p[4])} <b style="float:right">${age(p,ref)}</b></div>`).join('')}<small>Antigüedad respecto del último ingreso pendiente.</small></div>`;
+h+=`<div class="p"><h3>Contra la carga anterior</h3>`+(d?bar('Ya no figuran pendientes',d.gone.length,d.gone.length+d.stay.length,'#2e9e5b')+bar('Siguen pendientes',d.stay.length,d.gone.length+d.stay.length,'#e26e1e')+`<div>Nuevas pendientes <b style="float:right">${N(d.add.length)}</b></div><button class="btn g" id="dd">Descargar comparación</button>`:'<small>Cargá un TMS nuevo del mismo día para ver qué se resolvió.</small>')+(ORIG&&D!==ORIG?' <button class="btn g" id="rs">Volver a los datos originales</button>':'')+'</div>';
+$('x').innerHTML=h;
+if(d)$('dd').onclick=()=>dl([['Resultado','Shipment ID','Fecha','Ingreso','Ola','Subca'],...[['Ya no figura',d.gone],['Sigue',d.stay],['Nueva',d.add]].flatMap(([t,l])=>l.map(p=>[t,p[0],p[1],p[3],ola(p[4]),p[4]]))],'comparacion_HU.csv');
+if($('rs'))$('rs').onclick=()=>{D=ORIG;PREV=null;store('readwrite',t=>t.delete(KEY)).catch(()=>{});opts();find()}}
+function find(){if(!D)return;const ids=$('qid').value.split(/[\s,;]+/).filter(Boolean),ref=lastIn();
+$('qr').innerHTML=ids.slice(0,50).map(id=>{const p=D.P.find(p=>p[0]==id);if(!p)return`<div class="hit" style="border-color:#999"><b>${esc(id)}</b> · no está entre las piezas pendientes de esta carga</div>`;
+const o=OLAS.find(o=>o[0]==ola(p[4]));return`<div class="hit" style="border-color:${o?o[1]:'#888'}"><b>${esc(id)}</b> · OLA ${ola(p[4])} · <b>${esc(p[4])}</b> · ${vol(p)?'VOLUMINOSO':'Paquetería'}<br>Ingresó ${p[1].split('-').reverse().join('/')} ${p[3]} (${age(p,ref)}) · Camión ${esc(p[6]||'-')} · Doca ${esc(p[7]||'-')} · ${esc(p[14]||'sin estado')}</div>`}).join('')}
+const base=render;render=function(){base();extra()};
+$('qid').oninput=find;$('qid').onkeydown=e=>{if(e.key=='Enter')$('qid').select()};
+$('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=build(await f.text(),f.name);PREV=D;D=n;$('q').value='';opts();find();
+try{await store('readwrite',t=>t.put({D,PREV},KEY))}catch(x){alert('El TMS se cargó, pero el navegador no pudo guardarlo para la próxima vez.')}}catch(x){alert(x.message)}e.target.value=''};
+if(D)opts();
+store('readonly',t=>t.get(KEY)).then(g=>{if(g&&g.D&&D===ORIG){D=g.D;PREV=g.PREV;opts();find()}}).catch(()=>{});
+</script><script>
+let pg=0;const PER=50;
+function shipImgs(){const [head,...rows]=rowsOut();const list=[];for(let i=0;i<rows.length;i+=PER)list.push(rows.slice(i,i+PER));return{head,list,total:rows.length}}
+function shipCanvas(head,rows,n,of,total){const c=document.createElement('canvas'),x=c.getContext('2d'),F='15px system-ui,Arial',B='bold '+F;
+x.font=B;const w=head.map((h,i)=>Math.ceil(Math.max(x.measureText(h).width,...rows.map(r=>{x.font=F;return x.measureText(String(r[i]??'')).width})))+22);
+const W=Math.max(620,w.reduce((a,b)=>a+b,24)),H=108+28*(rows.length+1)+40;c.width=W*2;c.height=H*2;x.scale(2,2);x.textBaseline='middle';
+const one=rows.every(r=>r[0]==rows[0][0])?rows[0][0]:'',o=OLAS.find(o=>o[0]==one),col=o?o[1]:'#14365c',ink=one=='AMARILLO'?'#17212f':'#fff';
+x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=col;x.fillRect(0,0,W,86);x.fillStyle='#17212f';x.fillRect(0,86,W,5);
+x.fillStyle=ink;x.font='bold 25px system-ui,Arial';x.fillText(one?'OLA '+one+' · PENDIENTES SIN HU':'PENDIENTES SIN HU',16,32);
+const day=$('day').value,f=day?day.split('-').reverse().join('/'):'Todos los días';x.font=F;x.fillText('Reporte operativo · Ingreso: '+f,16,64);
+x.textAlign='right';x.font='bold 34px system-ui,Arial';x.fillText(total,W-16,34);x.font=F;x.fillText('piezas',W-16,64);x.textAlign='left';
+x.fillStyle='#6b7280';x.font='12px system-ui,Arial';x.fillText('Generado: '+new Date().toLocaleString('es-AR'),12,H-18);x.textAlign='right';x.fillText('Imagen '+n+' de '+of,W-12,H-18);x.textAlign='left';
+[head,...rows].forEach((r,j)=>{const y=100+28*j;x.fillStyle=j==0?'#dde3ea':j%2?'#fff':'#f3f5f8';x.fillRect(12,y,W-24,28);x.fillStyle='#17212f';x.font=j?F:B;if(j&&OLAS.find(q=>q[0]==r[0])){const q=x.fillStyle;x.fillStyle=OLAS.find(k=>k[0]==r[0])[1];x.fillRect(12,y,5,28);x.fillStyle=q}let a=20;r.forEach((v,i)=>{x.fillText(String(v??''),a,y+14);a+=w[i]})});return c}
+const label=()=>{const k=shipImgs().list.length;$('si').textContent=k>1?`Copiar imagen de Shipments (${pg+1} de ${k})`:'Copiar imagen de Shipments'};
+$('cw').insertAdjacentHTML('beforebegin','<button class="btn" id="si">Copiar imagen de Shipments</button>');
+$('si').onclick=async()=>{const{head,list,total}=shipImgs();if(!list.length){alert('No hay piezas con estos filtros.');return}pg%=list.length;
+const c=shipCanvas(head,list[pg],pg+1,list.length,total),blob=new Promise(k=>c.toBlob(k,'image/png'));let msg='Copiada ✓ pegala con Ctrl+V';
+try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])}catch(e){const a=document.createElement('a');a.href=c.toDataURL();a.download=`shipments_${pg+1}.png`;a.click();msg='Se descargó la imagen'}
+$('si').textContent=msg;pg=(pg+1)%list.length;setTimeout(label,2000)};
+const prev=render;render=function(){prev();pg=0;if(!$('v2').hidden)label()};
+</script>
+<script>
+const EST=[['','Sin revisar','#8a94a3'],['doca','En la doca','#2e7d32'],['corte','Final de cinta / corte','#1f5a96'],['hu','En HU sin manifestar','#7b3fb5'],['no','No aparece','#c62828']];
+let MK={};try{MK=JSON.parse(localStorage.getItem('busqHU')||'{}')}catch(e){}
+function docas(){const g={};R.forEach(p=>(g[p[7]||'Sin dato']=g[p[7]||'Sin dato']||[]).push(p));
+return Object.entries(g).map(([doca,l])=>{const t=l.map(p=>p[1]+' '+p[3]).sort(),z={};l.forEach(p=>z[p[4]]=(z[p[4]]||0)+1);const f=s=>s.slice(8,10)+'/'+s.slice(5,7)+' '+s.slice(11,16);
+return{doca,l,paq:l.filter(p=>!vol(p)).length,desde:f(t[0]),hasta:f(t[t.length-1]),zonas:Object.entries(z).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]+' ('+e[1]+')').join(' · ')}}).sort((a,b)=>b.paq-a.paq||b.l.length-a.l.length)}
+const cuenta=l=>EST.map(e=>l.filter(p=>(MK[p[0]]||'')==e[0]).length);
+function anImg(){const all=docas(),top=all.slice(0,5),tot=cuenta(R),W=720,H=250+top.length*104+50,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W*2;c.height=H*2;x.scale(2,2);
+const box=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},t=(s,a,b,sz,col='#17212f',bold=true,max)=>{x.font=(bold?'bold ':'')+sz+'px system-ui,Arial';x.fillStyle=col;x.fillText(s,a,b,max||W-a-16)};
+box(0,0,W,H,'#fff');box(0,0,W,80,'#14365c');t('¿DÓNDE ESTÁN LAS PIEZAS?',18,38,28,'#fff');t(R.length+' piezas sin HU · buscar en este orden',18,64,16,'#cfe0f5',false);
+[['1','DOCA','¿Quedó sin bajar o al costado?'],['2','CORTE','Final de la cinta'],['3','HU','Dentro, sin manifestar']].forEach((s,i)=>{const a=18+i*230;box(a,94,224,70,EST[i+1][2]);t(s[0]+'. '+s[1],a+12,124,22,'#fff',true,200);t(s[2],a+12,148,12,'#fff',false,200)});
+t('Resultado: '+EST.map((e,i)=>e[1]+' '+tot[i]).join('  |  '),18,190,14);t('DOCAS A REVISAR (por paquetería)',18,228,17,'#14365c');
+top.forEach((d,i)=>{const y=244+i*104,n=cuenta(d.l);box(18,y,W-36,94,'#f3f5f8');box(18,y,110,94,i?'#e26e1e':'#c62828');t('DOCA',32,y+28,14,'#fff');t(d.doca,32,y+70,34,'#fff',true,90);
+t(d.paq+' paquetes'+(d.l.length>d.paq?' + '+(d.l.length-d.paq)+' vol.':''),142,y+28,20);t('Descarga: '+d.desde+' a '+d.hasta,142,y+51,14,'#5b6777',false);t(d.zonas,142,y+70,13,'#17212f',false);t('Revisadas '+(d.l.length-n[0])+' de '+d.l.length,142,y+87,12,'#1f5a96')});
+t((all.length>5?'Se muestran 5 de '+all.length+' docas. ':'')+'Horario según el ingreso de las piezas pendientes.',18,H-18,12,'#5b6777',false);return c}
+const open_=new Set();
+function anShow(){const c=anImg();c.style.cssText='width:100%;max-width:720px;height:auto;border:1px solid #dde3ea';$('anc').replaceChildren(c);
+$('anl').innerHTML=docas().map(d=>{const n=cuenta(d.l);return`<details data-d="${esc(d.doca)}"${open_.has(d.doca)?' open':''} style="border:1px solid #dde3ea;border-radius:8px;padding:10px;margin-top:8px"><summary><b>Doca ${esc(d.doca)}</b> · ${d.l.length} piezas · revisadas ${d.l.length-n[0]}</summary>${d.l.map(p=>`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><span style="min-width:230px"><b>${esc(p[0])}</b> · ${esc(p[4])} · ${p[3].slice(0,5)}</span><select data-id="${esc(p[0])}">${EST.map(e=>`<option value="${e[0]}"${(MK[p[0]]||'')==e[0]?' selected':''}>${e[1]}</option>`).join('')}</select></div>`).join('')}</details>`}).join('');
+document.querySelectorAll('#anl details').forEach(e=>e.ontoggle=()=>e.open?open_.add(e.dataset.d):open_.delete(e.dataset.d))}
+$('v2').insertAdjacentHTML('beforeend','<section class="box blk noprint"><h2>3) Búsqueda de piezas por doca</h2><button class="btn" id="anb">Copiar imagen</button><div id="anc" style="margin-top:10px"></div><h3>Marcá dónde apareció cada pieza</h3><div id="anl"></div></section>');
+$('anl').onchange=e=>{const id=e.target.dataset.id;if(!id)return;MK[id]=e.target.value;try{localStorage.setItem('busqHU',JSON.stringify(MK))}catch(x){}anShow()};
+$('anb').onclick=async()=>{const c=anImg();try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(k=>c.toBlob(k,'image/png'))})]);$('anb').textContent='Copiada ✓ pegala con Ctrl+V'}catch(e){const a=document.createElement('a');a.href=c.toDataURL();a.download='busqueda_docas.png';a.click();$('anb').textContent='Se descargó la imagen'}setTimeout(()=>$('anb').textContent='Copiar imagen',2500)};
+const antes=render;render=function(){antes();if(!$('v2').hidden)anShow()};
+</script>
+<script>const seguro=render;render=function(){if(D)seguro()};if(!D)document.getElementById('src').textContent='Tocá «Cargar TMS nuevo» para empezar.';</script>
+</body></html>
